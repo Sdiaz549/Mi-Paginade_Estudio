@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Guía Completa de Java y Python</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background: #4A90E2;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .content {
+            display: none;
+            padding-top: 15px;
+            line-height: 1.6;
+        }
+
+        .title:hover {
+            color: #4A90E2;
+        }
+
+        .arrow {
+            transition: transform 0.4s;
+        }
+
+        .open .arrow {
+            transform: rotate(90deg);
+        }
+
+        code {
+            background: #eee;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: block;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+
+        h3 {
+            color: #4A90E2;
+        }
+    </style>
+</head>
+<body>
+
+<header>Guía Completa de Estudio – Java & Python</header>
+
+<div class="container">
+
+    <!-- ✅ Cada bloque es un tema -->
+    <!-- ✅ Empezamos con Java -->
+
+    <h2>📘 JAVA</h2>
+
+    <!-- PARADIGMA -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Paradigma de Programación <span class="arrow">▶</span>
+        </div>
+        <div class="content">
+            <p>Java es un lenguaje orientado a objetos, lo que significa que su estructura se basa en objetos que contienen:</p>
+            <ul>
+                <li>Estado (atributos)</li>
+                <li>Comportamiento (métodos)</li>
+            </ul>
+            <p>Otros paradigmas:</p>
+            <ul>
+                <li>Imperativo</li>
+                <li>Funcional</li>
+                <li>Orientado a eventos</li>
+            </ul>
+            <p>Java combina varios, pero su base es la Programación Orientada a Objetos.</p>
+        </div>
+    </div>
+
+    <!-- CLASE -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Clase, Métodos y Atributos <span class="arrow">▶</span>
+        </div>
+        <div class="content">
+            <p>Una clase es una plantilla que perimite crear objetos con caracteristicas y comportamientos definidos.</p>
+
+            <code>
+class Persona {
+    String nombre;
+    int edad;
+
+    void saludar() {
+        System.out.println("Hola, soy " + nombre);
+    }
+}
+            </code>
+
+            <p>• Los <b>atributos</b> representan características.<br>
+               • Los <b>métodos</b> representan comportamientos.</p>
+        </div>
+    </div>
+
+
+    <!-- VISIBILIDAD -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Visibilidad: public, private, protected <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <h3>public</h3>
+            <p>Accesible desde cualquier lugar.</p>
+
+            <h3>private</h3>
+            <p>Solo accesible dentro de la misma clase.</p>
+
+            <h3>protected</h3>
+            <p>Accesible dentro del paquete y por subclases.</p>
+        </div>
+    </div>
+
+
+    <!-- ENCAPSULAMIENTO -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Encapsulamiento – Getters y Setters <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <p>El encapsulamiento protege los datos internos y permite controlarlos con getters/setters.</p>
+            <code>
+class Persona {
+    private String nombre;
+
+    public String getNombre() { return nombre; }
+
+    public void setNombre(String nombre) { 
+        this.nombre = nombre; 
+    }
+}
+            </code>
+        </div>
+    </div>
+
+
+    <!-- CONSTRUCTOR -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Constructor y Sobrecarga <span class="arrow">▶</span>
+        </div>
+        <div class="content">
+            <p>Una sobre carga de constructores es una clase que tiene varios constructores con el mismo nombre pero diferentes parametros.</p>
+            <code>
+class Persona {
+    String nombre;
+    int edad;
+
+    Persona() {
+        this.nombre = "Sin nombre";
+    }
+
+    Persona(String n) {
+        this.nombre = n;
+    }
+
+    Persona(String n, int e) {
+        this.nombre = n;
+        this.edad = e;
+    }
+}
+            </code>
+        </div>
+    </div>
+
+    <!-- HERENCIA -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Herencia <span class="arrow">▶</span>
+        </div>
+        <div class="content">
+            <p>Una clase puede heredar atributos y métodos de otra.</p>
+
+            <code>
+class Animal {
+    void comer() { System.out.println("Comiendo..."); }
+}
+
+class Perro extends Animal {
+    void ladrar() { System.out.println("Guau!"); }
+}
+            </code>
+        </div>
+    </div>
+
+    <!-- AGREGACIÓN -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Agregación <span class="arrow">▶</span>
+        </div>
+        <div class="content">
+            <p>Una clase contiene objetos de otra, pero ambos pueden existir por separado.</p>
+
+            <code>
+class Motor {}
+
+class Carro {
+    Motor m = new Motor();
+}
+            </code>
+        </div>
+    </div>
+
+    <!-- ABSTRACTOS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Métodos y Clases Abstractas <span class="arrow">▶</span>
+        </div>
+        <div class="content">
+            <p>Una clase abstracta no se puede instanciar.</p>
+            <code>
+abstract class Animal {
+    abstract void sonido();
+}
+
+class Gato extends Animal {
+    void sonido() { System.out.println("Miau"); }
+}
+            </code>
+        </div>
+    </div>
+
+    <!-- FINAL -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Palabra "final" <span class="arrow">▶</span>
+        </div>
+        <div class="content">
+            <ul>
+                <li><b>final class</b> → no se puede heredar</li>
+                <li><b>final method</b> → no se puede sobreescribir</li>
+                <li><b>final attribute</b> → no cambia su valor</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- INTERFACES -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Interfaces <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <p>Una interfaz define métodos sin implementación.</p>
+
+            <code>
+interface Figura {
+    double area();
+}
+
+class Cuadrado implements Figura {
+    double lado;
+    public double area() { return lado * lado; }
+}
+            </code>
+        </div>
+    </div>
+
+    <!-- EXCEPCIONES -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Excepciones <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+try {
+    int x = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Error matemático");
+}
+            </code>
+        </div>
+    </div>
+
+    <!-- HILOS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Hilos <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+class Hilo extends Thread {
+    public void run() {
+        System.out.println("Ejecutando hilo...");
+    }
+}
+            </code>
+        </div>
+    </div>
+
+    <!-- LISTAS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Listas (ArrayList – LinkedList) <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+ArrayList&lt;String&gt; lista = new ArrayList<>();
+lista.add("Hola");
+lista.add("Mundo");
+            </code>
+        </div>
+    </div>
+
+    <!-- ENUMS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Enums <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+enum Dia { LUNES, MARTES, MIERCOLES }
+            </code>
+        </div>
+    </div>
+
+    <!-- JAVA FX -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            JavaFX <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <p>JavaFX permite crear interfaces gráficas modernas.</p>
+        </div>
+    </div>
+
+    <!-- GENERICOS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Genéricos <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+class Caja&lt;T&gt; {
+    T dato;
+}
+            </code>
+        </div>
+    </div>
+
+    <!-- ARCHIVOS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Serialización y Manejo de Archivos <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+FileWriter fw = new FileWriter("archivo.txt");
+fw.write("Hola mundo");
+fw.close();
+            </code>
+        </div>
+    </div>
+
+    <!-- PYTHON -->
+    <h2>🐍 PYTHON</h2>
+
+    <!-- DECISIONES -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Condicionales (if – elif – else) <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+edad = 18
+if edad &gt;= 18:
+    print("Mayor")
+else:
+    print("Menor")
+            </code>
+        </div>
+    </div>
+
+    <!-- CICLOS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Ciclos (for – while) <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+for i in range(5):
+    print(i)
+
+while x &lt; 10:
+    x += 1
+            </code>
+        </div>
+    </div>
+
+    <!-- LISTAS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Listas <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+lista = [1,2,3]
+lista.append(4)
+            </code>
+        </div>
+    </div>
+
+    <!-- TUPLAS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Tuplas <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+tupla = (1,2,3)
+            </code>
+        </div>
+    </div>
+
+    <!-- DICCIONARIOS -->
+    <div class="section">
+        <div class="title" onclick="toggle(this)">
+            Diccionarios <span class="arrow">▶</span>
+        </div>
+
+        <div class="content">
+            <code>
+persona = {
+    "nombre": "Juan",
+    "edad": 25
+}
+            </code>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggle(element){
+    element.classList.toggle("open");
+    let content = element.nextElementSibling;
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
